@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zahra – Skincare Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#fce7f3" />
+  <style>
+    .phone { width:390px; height:844px; border-radius:36px; box-shadow:0 20px 60px rgba(0,0,0,.25); position:relative; overflow:hidden; background:#fff; }
+    .notch { position:absolute; top:0; left:50%; transform:translateX(-50%); width:220px; height:28px; background:#111827; border-bottom-left-radius:18px; border-bottom-right-radius:18px; z-index:40; }
+    .hide-scroll::-webkit-scrollbar { display: none; }
+    .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-50 to-rose-100 flex items-center justify-center p-4">
+  <div class="phone">
+    <div class="notch"></div>
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur px-5 pt-6 pb-3 border-b border-rose-100 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-rose-500 flex items-center justify-center text-white font-bold">Z</div>
+        <h1 class="text-lg font-bold text-rose-700">Zahra</h1>
+      </div>
+      <button id="open-cart" class="relative">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <span id="cart-badge" class="absolute -top-2 -right-2 text-[10px] bg-rose-600 text-white w-5 h-5 rounded-full flex items-center justify-center">0</span>
+      </button>
+    </header>
+
+    <main id="screen-home" class="h-[calc(844px-140px)] overflow-y-auto hide-scroll px-5 pt-3 pb-20 space-y-5">
+      <section class="rounded-3xl p-5 bg-gradient-to-r from-rose-100 to-pink-50 border border-rose-100">
+        <h2 class="text-2xl font-extrabold text-rose-700">Glow Up Day ✨</h2>
+        <p class="text-rose-600 mt-1">Diskon hingga 40% untuk rangkaian perawatan kulit pilihan.</p>
+        <button data-route="catalog" class="mt-4 bg-rose-600 text-white px-4 py-2 rounded-xl">Belanja Sekarang</button>
+      </section>
+      <section>
+        <h3 class="font-semibold text-rose-700 mb-3">Kategori</h3>
+        <div class="grid grid-cols-4 gap-3">
+          <button class="cat-btn" data-cat="Cleanser">🫧<span class="block text-xs mt-1">Cleanser</span></button>
+          <button class="cat-btn" data-cat="Toner">💧<span class="block text-xs mt-1">Toner</span></button>
+          <button class="cat-btn" data-cat="Serum">🌿<span class="block text-xs mt-1">Serum</span></button>
+          <button class="cat-btn" data-cat="Moisturizer">🧴<span class="block text-xs mt-1">Moist</span></button>
+        </div>
+      </section>
+      <section>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-semibold text-rose-700">Produk Unggulan</h3>
+          <button data-route="catalog" class="text-rose-600 text-sm">Lihat semua</button>
+        </div>
+        <div id="featured" class="flex gap-4 overflow-x-auto hide-scroll pb-2"></div>
+      </section>
+    </main>
+
+    <main id="screen-catalog" class="hidden h-[calc(844px-140px)] overflow-y-auto hide-scroll px-5 pt-3 pb-24">
+      <div class="flex gap-2 mb-3">
+        <input id="search" placeholder="Cari serum, toner..." class="w-full border border-rose-200 px-4 py-2 rounded-xl outline-none focus:ring-2 focus:ring-rose-200" />
+        <button id="clear-search" class="px-3 rounded-xl border border-rose-200">✖</button>
+      </div>
+      <div id="catalog-list" class="grid grid-cols-2 gap-4"></div>
+    </main>
+
+    <main id="screen-cart" class="hidden h-[calc(844px-140px)] overflow-y-auto hide-scroll px-5 pt-3 pb-24">
+      <h3 class="font-semibold text-rose-700 mb-3">Keranjang</h3>
+      <div id="cart-items" class="space-y-3"></div>
+      <div id="cart-empty" class="text-center text-rose-500 mt-16">Keranjang masih kosong.</div>
+      <div class="sticky bottom-16 left-0 right-0 bg-white/90 backdrop-blur p-4 border-t border-rose-100 flex items-center justify-between">
+        <div>
+          <div class="text-xs text-rose-400">Total</div>
+          <div id="cart-total" class="text-lg font-bold text-rose-700">Rp0</div>
+        </div>
+        <button id="checkout-btn" class="bg-rose-600 text-white px-4 py-2 rounded-xl disabled:opacity-50" disabled>Checkout</button>
+      </div>
+    </main>
+
+    <main id="screen-profile" class="hidden h-[calc(844px-140px)] overflow-y-auto hide-scroll px-5 pt-3 pb-24">
+      <h3 class="font-semibold text-rose-700 mb-2">Tentang Zahra</h3>
+      <p class="text-sm text-rose-600">
+        Zahra adalah toko skincare lokal dengan fokus pada bahan alami, aman, dan bersertifikat BPOM. Misi kami: bantu kamu punya kulit sehat bercahaya 🌸
+      </p>
+      <div class="mt-5 space-y-2 text-sm">
+        <div>🌟 Poin Loyalti • Tukar dengan voucher</div>
+        <div>🚚 Gratis ongkir min. Rp150.000</div>
+        <div>🔒 Pembayaran aman</div>
+      </div>
+    </main>
+
+    <nav class="fixed bottom-0 inset-x-0 h-16 bg-white border-t border-rose-100 flex items-center justify-around z-30">
+      <button data-route="home" class="tab active text-rose-700">🏠<span class="block text-[11px]">Home</span></button>
+      <button data-route="catalog" class="tab">🛍️<span class="block text-[11px]">Catalog</span></button>
+      <button data-route="cart" class="tab">🛒<span class="block text-[11px]">Cart</span></button>
+      <button data-route="profile" class="tab">👤<span class="block text-[11px]">Profile</span></button>
+    </nav>
+
+    <div id="modal" class="hidden absolute inset-0 bg-black/40 z-40 items-end justify-center">
+      <div class="w-full bg-white rounded-t-3xl p-5 max-h-[80%] overflow-y-auto">
+        <div class="h-40 w-full rounded-2xl bg-rose-50 border border-rose-100 mb-4 flex items-center justify-center">
+          <img id="modal-img" alt="" class="h-36 object-contain" />
+        </div>
+        <h3 id="modal-name" class="text-xl font-bold text-rose-700"></h3>
+        <div id="modal-price" class="font-semibold text-rose-600 mt-1"></div>
+        <p id="modal-desc" class="text-sm text-rose-500 mt-2"></p>
+        <div class="flex items-center gap-3 mt-4">
+          <button id="modal-add" class="flex-1 bg-rose-600 text-white px-4 py-2 rounded-xl">Tambah ke keranjang</button>
+          <button id="modal-close" class="px-4 py-2 rounded-xl border border-rose-200">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400" rel="stylesheet" />
+  <script src="./js/app.js"></script>
+</body>
+</html>
